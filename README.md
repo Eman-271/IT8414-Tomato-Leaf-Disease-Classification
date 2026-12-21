@@ -293,7 +293,7 @@ IT8414-Tomato-Leaf-Disease-Classification/
 │   ├── class_choice_evidence.json
 │   ├── comparison_test_results.csv          # test-set comparison of both models (Table 5.4)
 │   ├── comparison_test_per_class.csv        # per-class test results (Table 5.5)
-│   ├── comparison_misclassified_test_images.csv  # every misclassified test leaf (Figure 5.6)
+│   ├── comparison_misclassified_test_images.csv  # every misclassified test leaf (Figure 5.5)
 │   ├── NUMBERS_FOR_REPORT.txt               # every baseline number in the report
 │   ├── M2_NUMBERS_FOR_REPORT.txt            # every MobileNetV2 number in the report
 │   ├── README.md                            # which cell writes which file
@@ -437,11 +437,11 @@ The project has **no server, REST API or database**. Its "interfaces" are files 
 <td colspan="2"><b>③ Test-set results · Section 5</b></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="36%"><img src="results/figures/fig5_4_baseline_confusion_matrix.png" alt="Baseline confusion matrix" width="100%"><br><sub><b>Figure 5.4</b> · Baseline confusion matrix (test)</sub></td>
-<td align="center" valign="top" width="64%"><img src="results/figures/fig5_5_test_confusion_matrices.png" alt="Test-set confusion matrices" width="100%"><br><sub><b>Figure 5.5</b> · Test-set confusion matrices (both models)</sub></td>
+<td align="center" valign="top" width="36%"><img src="results/figures/figX_baseline_confusion_matrix.png" alt="Baseline confusion matrix" width="100%"><br><sub><b>Baseline only</b> · Baseline confusion matrix (test)</sub></td>
+<td align="center" valign="top" width="64%"><img src="results/figures/fig5_4_test_confusion_matrices.png" alt="Test-set confusion matrices" width="100%"><br><sub><b>Figure 5.4</b> · Test-set confusion matrices (both models)</sub></td>
 </tr>
 <tr>
-<td align="center" colspan="2"><img src="results/figures/fig5_6_misclassified_test_leaves.png" alt="Misclassified test leaves" width="90%"><br><sub><b>Figure 5.6</b> · Misclassified test leaves</sub></td>
+<td align="center" colspan="2"><img src="results/figures/fig5_5_misclassified_test_leaves.png" alt="Misclassified test leaves" width="90%"><br><sub><b>Figure 5.5</b> · Misclassified test leaves</sub></td>
 </tr>
 </table>
 

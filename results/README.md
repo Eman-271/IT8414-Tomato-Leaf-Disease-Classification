@@ -20,7 +20,7 @@ Written by the project notebook (`notebook/IT8414_Tomato_Leaf_Classification_Fin
 | `figures/fig3_6_split_ratio_comparison.png` | 5.3 |
 | `figures/fig5_1_final_baseline_curves.png` | 5.7 (report Figure 5.1) |
 | `figures/figD_1_baseline_experiment_val_loss.png` | 5.6 (report Figure D.1) |
-| `figures/fig5_4_baseline_confusion_matrix.png` | 5.8 (report Figure 5.4) |
+| `figures/figX_baseline_confusion_matrix.png` | 5.8 (notebook only, not in the report) |
 | `improved_layer_table.csv` | 6.1 |
 | `improved_runs.json` | 7.1 – 7.4 (settings, summary and epoch history of each run; used by `M2_REUSE_SAVED`) |
 | `improved_hyperparameter_results.csv` | 7.3 (report Table 5.2) |
@@ -34,7 +34,7 @@ Written by the project notebook (`notebook/IT8414_Tomato_Leaf_Classification_Fin
 | `figures/fig5_2_improved_learning_curves.png` | 7.5 (report Figure 5.2) |
 | `comparison_test_results.csv` | 8.1 (report Table 5.4) |
 | `comparison_test_per_class.csv` | 8.2 (report Table 5.5) |
-| `figures/fig5_5_test_confusion_matrices.png` | 8.2 (report Figure 5.5) |
+| `figures/fig5_4_test_confusion_matrices.png` | 8.2 (report Figure 5.4) |
 | `comparison_misclassified_test_images.csv` | 9.1 (error analysis) |
-| `figures/fig5_6_misclassified_test_leaves.png` | 9.1 (report Figure 5.6) |
+| `figures/fig5_5_misclassified_test_leaves.png` | 9.1 (report Figure 5.5) |
 | `figures/fig6_1_gradcam_test_leaves.png` | 9.3 (report Figure 6.1) |
