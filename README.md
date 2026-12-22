@@ -297,7 +297,7 @@ IT8414-Tomato-Leaf-Disease-Classification/
 │   ├── NUMBERS_FOR_REPORT.txt               # every baseline number in the report
 │   ├── M2_NUMBERS_FOR_REPORT.txt            # every MobileNetV2 number in the report
 │   ├── README.md                            # which cell writes which file
-│   └── figures/                             # figures 3.1 – 3.6, 4.1, 5.1 – 5.6, 6.1, D.1, D.2
+│   └── figures/                             # figures 3.1 – 3.6, 4.1, 5.1 – 5.5, 6.1, D.1, D.2
 │
 └── documentation/
     └── DATA.md                      # dataset source, licence, structure, preparation

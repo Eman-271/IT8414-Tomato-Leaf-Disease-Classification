@@ -5,7 +5,7 @@ On 150 random images per class, the brown/yellow (lesion-coloured) share of the 
 Mean validation loss ± SD over three random splits per ratio - 70/15/15: 0.4581 ± 0.0044 (accuracy 79.26% ± 1.28%; 210 training / 45 validation images); 80/10/10: 0.4097 ± 0.0353 (accuracy 80.00% ± 0.00%; 240 training / 30 validation images); 60/20/20: 0.4588 ± 0.0281 (accuracy 81.11% ± 3.47%; 180 training / 60 validation images). The chosen ratio is 80/10/10, because it had the lowest mean validation loss. The final split has 240 / 30 / 30 images. The decision used validation data only. The candidate splits were drawn independently of the final split, so their validation parts contained up to 15 of the 30 final test images; no model was trained, tuned or selected on the final test set.
 Check without the final test images (270 images) - mean validation loss ± SD: 70/15/15: 0.4402 ± 0.1305; 80/10/10: 0.3591 ± 0.0442; 60/20/20: 0.4312 ± 0.1445. Ratio chosen by the same rule: 80/10/10 (the same ratio, so the overlap did not influence the choice).
 
-=== A. REPORT TABLE 4.2 (training configuration) ===
+=== A. REPORT TABLE 4.3 (training configuration) ===
 Learning rate selected: 0.001 | Batch size selected: 8 | Kernel: 3x3
 Best epoch: 19 (training stopped at epoch 24)
 Hardware: T4 GPU | Final training time: 0.3 min
