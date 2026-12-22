@@ -67,34 +67,33 @@ flowchart TD
     classDef model fill:#E0F2F1,stroke:#00695C,color:#004D40
     classDef guard fill:#FFF8E1,stroke:#F9A825,color:#5D4037
     classDef out fill:#F3E5F5,stroke:#6A1B9A,color:#4A148C
-    classDef todo fill:#ECEFF1,stroke:#90A4AE,color:#455A64,stroke-dasharray: 5 5
 
-    A["Kaggle PlantVillage tomato folders<br/>data/original/tomato_original.zip"]:::data
-    B["Cell 1.0 · Project folder + MD5 check of the split manifests<br/>Colab: clone this repo if the split does not match"]:::guard
-    C["Cells 2.0 – 3.0 · Load, verify, EDA<br/>class-choice evidence"]:::data
-    D["Cell 4.0 · Balanced subset: 100 per class, seed 42<br/>resize 224×224 · scale 0–1 · tf.data"]:::data
-    E["Cell 5.3 · Split-ratio experiment<br/>70/15/15 vs 80/10/10 vs 60/20/20 × 3 seeds"]:::data
-    F["Cell 5.4 · Official stratified 80/10/10 split<br/>leakage checks: exact + dHash ≤ 5 bits"]:::guard
-    M[("data/split_manifests/<br/>train 240 · validation 30 · test 30")]:::data
+    A["Kaggle PlantVillage<br/>tomato dataset"]:::data
+    B["Cell 1.0 · Setup<br/>MD5 check of split"]:::guard
+    C["Cells 2.0–3.0<br/>load and explore"]:::data
+    D["Cell 4.0 · Subset<br/>100 per class"]:::data
+    E["Cell 5.3 · Split ratios<br/>3 ratios, 3 seeds"]:::data
+    F["Cell 5.4 · Final split<br/>80/10/10, leakage checks"]:::guard
+    M[("split manifests<br/>240 · 30 · 30")]:::data
 
-    subgraph M1["Member 1 · Baseline CNN · 5.1 – 5.9"]
-        G["3 × Conv2D 32/64/128 + MaxPool<br/>GAP · Dense 64 · Softmax 3"]:::model
-        H["6 one-factor experiments<br/>batch size · learning rate · kernel"]:::model
-        I["Final baseline · Exp. 2<br/>batch 8 · lr 0.001 · 3×3"]:::model
+    subgraph M1["Member 1 · Baseline"]
+        G["3 Conv2D blocks<br/>+ GAP + Dense"]:::model
+        H["6 experiments<br/>batch · lr · kernel"]:::model
+        I["Final baseline<br/>Exp. 2"]:::model
     end
 
-    subgraph M2["Member 2 · MobileNetV2 · 6.0 – 7.7"]
-        J["Cell 6.0 guard: stop unless 240 / 30 / 30"]:::guard
-        K["Stage 1 · frozen ImageNet base<br/>I1 – I7: lr · batch · dropout"]:::model
-        L["Stage 2 · fine-tune from block 14 / 11<br/>I8 – I10 · BatchNorm stays frozen"]:::model
-        N["Final model · Exp. I8 + overfitting ablation"]:::model
+    subgraph M2["Member 2 · MobileNetV2"]
+        J["Cell 6.0 · Guard<br/>stops unless 240/30/30"]:::guard
+        K["Stage 1 · frozen base<br/>runs I1–I7"]:::model
+        L["Stage 2 · fine-tune<br/>runs I8–I10"]:::model
+        N["Final model<br/>Exp. I8"]:::model
     end
 
-    subgraph M3["Member 3 · 8.0 – 10.0"]
-        O["Test-set comparison · error analysis · Grad-CAM"]:::model
+    subgraph M3["Member 3"]
+        O["Test comparison<br/>errors, Grad-CAM"]:::model
     end
 
-    R[("results/<br/>.keras models · runs JSON · CSV tables · figures")]:::out
+    R[("results/<br/>models, CSV, figures")]:::out
 
     A --> B --> C --> D --> E --> F --> M
     M --> G --> H --> I
