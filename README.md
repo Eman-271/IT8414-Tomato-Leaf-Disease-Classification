@@ -151,7 +151,7 @@ No exact-file overlap and **no near-duplicates** (64-bit difference hash, ≤ 5 
 <td valign="top">
 
 ### 🎛️ Disciplined tuning
-**16 one-factor-at-a-time experiments** (6 baseline, 10 MobileNetV2). Every model is selected on **validation loss only**, and the test set is not used for any decision.
+**16 one-factor-at-a-time experiments** (6 baseline, 10 MobileNetV2). Every model is selected on **validation loss only**, and the test set is not used to train, tune or choose a model.
 
 </td>
 </tr>
@@ -387,7 +387,7 @@ The project has **no server, REST API or database**. Its "interfaces" are files 
 <h2 id="results">📊 Results</h2>
 
 > [!IMPORTANT]
-> All model selection used the **validation set only**. The 30 test images were not used for any decision. The baseline is tested in Cell 5.8 and scored again in 8.1 with the same result; MobileNetV2 is tested in 8.1.
+> All model selection used the **validation set only**. The 30 test images were not used to train, tune or choose a model. The baseline is tested in Cell 5.8 and scored again in 8.1 with the same result; MobileNetV2 is tested in 8.1.
 
 <table>
 <tr>

@@ -9570,8 +9570,8 @@ stopping is used here to choose the training length fairly. Further overfitting
 control (dropout, regularisation, fine-tuning schedule) is part of the improved
 model in Section 6.</p>
 <p><strong>Validation set only:</strong> early stopping, model selection and every tuning
-decision use the <strong>validation set only</strong>. The test set is not used for any decision;
-the baseline is tested in 5.8, after its final configuration is fixed.</p>
+decision use the <strong>validation set only</strong>. The test set is not used to train, tune
+or choose a model; the baseline is tested in 5.8, after its final configuration is fixed.</p>
 <p>The helper <code>run_experiment()</code> below trains one fresh, seeded model with these
 settings. It is used for the split-ratio experiment (5.3) and for every
 hyperparameter experiment (5.5), so all runs are trained in exactly the same way.
@@ -12579,8 +12579,8 @@ it hard to learn stable features from 240 images. This is the motivation for tra
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.8-Baseline-Evaluation-on-the-Test-Set">5.8 Baseline Evaluation on the Test Set<a class="anchor-link" href="#5.8-Baseline-Evaluation-on-the-Test-Set">¶</a></h2><p>The final baseline is evaluated on the held-out test set (the test part
-of the final split from 5.4, equal numbers per class). The test set was not used for any decision; Cell 8.1
-scores the same saved model again, with the same result, to compare it with MobileNetV2. Accuracy alone is not enough: per-class precision, recall and
+of the final split from 5.4, equal numbers per class). The test set was not used to train, tune or choose
+a model; Cell 8.1 scores the same saved model again, with the same result, to compare it with MobileNetV2. Accuracy alone is not enough: per-class precision, recall and
 F1 show <em>which</em> class fails, the confusion matrix shows <em>where</em> the mistakes go,
 and ROC-AUC shows how well the predicted probabilities rank the true class.</p>
 </div>
@@ -12780,8 +12780,8 @@ Saved results/baseline_test_results.json
 <li><strong>Overall:</strong> test accuracy <strong>80.00%</strong> (95% CI 66.67–93.33%), macro F1 <strong>79.38%</strong>,
 ROC-AUC <strong>0.8950</strong>. Validation accuracy was 90.00%; the gap is 3 images. The
 validation set was used for early stopping, the split ratio and the choice among
-six settings, so its score is optimistic; the test set (not used for any decision)
-is the honest estimate.</li>
+six settings, so its score is optimistic; the test set (not used to train,
+tune or choose a model) is the honest estimate.</li>
 <li><strong>Per class:</strong> Healthy 10/10, Early Blight 8/10, <strong>Late Blight 6/10</strong> (weakest).</li>
 <li><strong>Where the errors go:</strong> 3 Late Blight leaves were predicted as Early Blight, the
 confusion expected from the EDA (both have brown lesions, Figure 3.3). 3 diseased
@@ -15877,7 +15877,7 @@ and the evaluation code in Cell 5.8 work unchanged.</li>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="8.0-Test-Set-Evaluation">8.0 Test-Set Evaluation<a class="anchor-link" href="#8.0-Test-Set-Evaluation">¶</a></h2><p>This section tests the two final models on the <strong>held-out test set</strong> (30 images, 10 per class): the <strong>baseline CNN</strong> (Exp. 2, Section 5) and <strong>MobileNetV2 transfer learning</strong> (Exp. I8, Section 7).</p>
-<p><strong>How the test set is used.</strong> Every decision so far (split ratio, hyperparameters, final model) was made on the validation set. The test set was not used for any decision, so the result is a fair estimate of performance on unseen leaves. (The baseline's test score was first shown in 5.8; 8.1 re-scores the same saved baseline model and reproduces exactly the same numbers, so that both models appear in one table. Nothing was changed after seeing either test result.)</p>
+<p><strong>How the test set is used.</strong> Every decision so far (split ratio, hyperparameters, final model) was made on the validation set. The test set was not used to train, tune or choose a model (5.3 checks the one overlap, in the split-ratio comparison), so the result is a fair estimate of performance on unseen leaves. (The baseline's test score was first shown in 5.8; 8.1 re-scores the same saved baseline model and reproduces exactly the same numbers, so that both models appear in one table. Nothing was changed after seeing either test result.)</p>
 <p><strong>Metrics.</strong> Accuracy; precision, recall and F1 per class and as a macro average; the confusion matrix; and macro ROC-AUC (one-vs-rest), which uses the predicted probabilities rather than only the final label.</p>
 <p><strong>Why these metrics.</strong> The classes are balanced (10 per class), so accuracy is not distorted by imbalance, but the errors do not cost the same. A <strong>Late Blight leaf predicted as Healthy</strong> is the most costly mistake, because the farmer would not treat the plant and the disease would spread. Confusing the two blights is less serious, because the plant is still treated. <strong>Late Blight recall</strong> and <strong>macro F1</strong> are therefore the main metrics. With only 30 test images, one image changes accuracy by 3.3 percentage points, so 95% bootstrap confidence intervals are reported with accuracy and F1.</p>
 </div>
@@ -15924,7 +15924,7 @@ and the evaluation code in Cell 5.8 work unchanged.</li>
 <span class="n">m3_results</span> <span class="o">=</span> <span class="p">{}</span>   <span class="c1"># predictions per model, used again in 8.2 and 9.0</span>
 <span class="n">m3_rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">m3_name</span><span class="p">,</span> <span class="n">m3_model</span> <span class="ow">in</span> <span class="n">m3_models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">m3_true</span><span class="p">,</span> <span class="n">m3_pred</span><span class="p">,</span> <span class="n">m3_prob</span> <span class="o">=</span> <span class="n">evaluate_model</span><span class="p">(</span><span class="n">m3_model</span><span class="p">,</span> <span class="n">test_df</span><span class="p">)</span>   <span class="c1"># test set: not used for any decision</span>
+    <span class="n">m3_true</span><span class="p">,</span> <span class="n">m3_pred</span><span class="p">,</span> <span class="n">m3_prob</span> <span class="o">=</span> <span class="n">evaluate_model</span><span class="p">(</span><span class="n">m3_model</span><span class="p">,</span> <span class="n">test_df</span><span class="p">)</span>   <span class="c1"># test set: not used to train, tune or choose a model</span>
     <span class="n">m3_results</span><span class="p">[</span><span class="n">m3_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"true"</span><span class="p">:</span> <span class="n">m3_true</span><span class="p">,</span> <span class="s2">"pred"</span><span class="p">:</span> <span class="n">m3_pred</span><span class="p">,</span> <span class="s2">"prob"</span><span class="p">:</span> <span class="n">m3_prob</span><span class="p">}</span>
     <span class="n">m3_acc_ci</span><span class="p">,</span> <span class="n">m3_f1_ci</span> <span class="o">=</span> <span class="n">bootstrap_ci</span><span class="p">(</span><span class="n">m3_true</span><span class="p">,</span> <span class="n">m3_pred</span><span class="p">)</span>
 
