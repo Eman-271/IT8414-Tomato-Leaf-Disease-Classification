@@ -151,7 +151,7 @@ No exact-file overlap and **no near-duplicates** (64-bit difference hash, ≤ 5 
 <td valign="top">
 
 ### 🎛️ Disciplined tuning
-**16 one-factor-at-a-time experiments** (6 baseline, 10 MobileNetV2). Every model is selected on **validation loss only**, and the test set is used once.
+**16 one-factor-at-a-time experiments** (6 baseline, 10 MobileNetV2). Every model is selected on **validation loss only**, and the test set is not used for any decision.
 
 </td>
 </tr>
@@ -179,7 +179,7 @@ One click opens the master notebook. Cell 1.0 clones the repository, with data, 
 <td valign="top">
 
 ### 🎯 Live single-image demo
-Cell 5.8 predicts the class of a new leaf photo. Everything also runs **offline** on a laptop, on CPU.
+Cell 5.8 predicts the class of a new leaf photo. Everything also runs **offline** on a laptop, on CPU, after one first run with internet (see [Quick Start](#quick-start), Option B).
 
 </td>
 </tr>
@@ -215,7 +215,9 @@ cd notebook
 jupyter notebook IT8414_Tomato_Leaf_Classification_Final.ipynb
 ```
 
-Then choose <kbd>Kernel</kbd> → <kbd>Restart & Run All</kbd>. Outside Colab, the notebook uses the folder above `notebook/` as the project root and never uploads or downloads anything.
+Then choose <kbd>Kernel</kbd> → <kbd>Restart & Run All</kbd>. Outside Colab, the notebook uses the folder above `notebook/` as the project root and never uploads anything. The only download is the MobileNetV2 ImageNet weights (Cell 6.1): Keras gets them on the first run and keeps them in `~/.keras/models/`.
+
+**For an offline demo:** run the whole notebook once with internet on the demo laptop, then test it with Wi-Fi off.
 
 ### Use a trained model
 
@@ -279,7 +281,7 @@ IT8414-Tomato-Leaf-Disease-Classification/
 │   ├── baseline_cnn_final.keras             # final baseline CNN (1.3 MB)
 │   ├── baseline_runs.json                   # baseline runs, replayed by M1_REUSE_SAVED
 │   ├── baseline_hyperparameter_results.csv
-│   ├── baseline_test_results.json           # one-time baseline test evaluation
+│   ├── baseline_test_results.json           # baseline test evaluation (Cell 5.8)
 │   ├── improved_mobilenetv2_final.keras     # final MobileNetV2, Exp. I8 (21 MB)
 │   ├── improved_stage1_selected.weights.h5  # stage-1 selected weights, Exp. I3
 │   ├── improved_runs.json                   # MobileNetV2 runs, used by M2_REUSE_SAVED
@@ -385,7 +387,7 @@ The project has **no server, REST API or database**. Its "interfaces" are files 
 <h2 id="results">📊 Results</h2>
 
 > [!IMPORTANT]
-> All model selection used the **validation set only**. The 30 test images are used once.
+> All model selection used the **validation set only**. The 30 test images were not used for any decision. The baseline is tested in Cell 5.8 and scored again in 8.1 with the same result; MobileNetV2 is tested in 8.1.
 
 <table>
 <tr>

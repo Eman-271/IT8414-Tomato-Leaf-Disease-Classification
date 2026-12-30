@@ -212,7 +212,7 @@ into the same split (or remove one), save the manifests again and note it here.*
 ## 8. Rules for all team members
 
 - **Do not re-split the data.** Load the manifests (notebook Cell 4.0 does this automatically when `data/split_manifests/` exists).
-- **Tune only on the validation set.** Use the test set once per final model.
+- **Tune only on the validation set.** Do not use the test set for any decision.
 - **Use `make_dataset()`** from notebook section 4.0 so every model gets the same preprocessing.
 - Class order is fixed: **0 = Healthy, 1 = Early Blight, 2 = Late Blight**.
 
